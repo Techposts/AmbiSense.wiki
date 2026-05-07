@@ -1,33 +1,55 @@
-# AmbiSense - Radar-Controlled LED System
+# AmbiSense Wiki
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Techposts/AmbiSense/refs/heads/main/Assets/AmbiSense.webp" width="300" alt="AmbiSense Logo">
-</p>
+**AmbiSense** is a radar-controlled LED system that lights up the strip nearest your position as you move. Think hallway / staircase / under-bed lighting that follows you, tunable to your taste through a phone-friendly web UI.
 
-Welcome to the official **AmbiSense Wiki**!  
-AmbiSense is an innovative smart lighting solution that uses radar sensing technology to create responsive ambient lighting experiences.
+This wiki documents the **v6.x line** (single-sensor architecture). For the older Arduino-era v5 line and the dual-device v6.0 release, see [Version History](Version-History).
 
-The system detects movement and distance using an **LD2410 radar sensor** and dynamically controls **NeoPixel LED strips** in real-time — creating interactive lighting that follows your motion.
+> ## ⚡ Latest release
+>
+> **[v6.1.0-alpha.1 — single-sensor architecture (pre-release)](https://github.com/Techposts/AmbiSense/releases/tag/v6.1.0-alpha.1)** is the firmware that will power the upcoming v6.x kit PCB. Pre-built ESP32-C3 binaries attached to the release.
+>
+> v6.0.0 (current `main`) remains the stable dual-device release until v6.1 stable ships and merges.
 
-We also developed a [**Custom Home Assistant Integration**](https://github.com/Techposts/ambisense-homeassistant) for automation and smart home control.
+## What's new in v6.x
 
----
+- **Single-sensor architecture.** One ESP32-C3 + one HiLink LD2450 per install. No more pairing two devices, no ESP-NOW round-trip lag, no "which device is the master?" install friction. The LD2450's `(x, y, speed)` target stream from a single sensor at the inside corner of an L or centre-back of a U covers both arms inside its 60° cone.
+- **Six-screen web UI.** Live · LEDs · Motion · Hardware · Network · System. The Mesh tab is gone; everything you need is local.
+- **Kalman motion smoother.** Three intuitive knobs (Response, Look-ahead, Outlier rejection) replace v5's five cryptic gain values. Advanced PI gains still available.
+- **20 Hz live telemetry** over WebSocket — the distance graph on the Live tab updates smoothly instead of stair-stepping.
+- **OTA with rollback.** Drag-drop a `.bin` in the System tab. If the new firmware doesn't boot cleanly, the bootloader reverts.
 
-## 📚 Wiki Sections
+[See full release notes →](https://github.com/Techposts/AmbiSense/releases/tag/v6.1.0-alpha.1)
 
-- [Version History & Updates](./Version-History)
-- [Hardware Setup](./Hardware-Setup)
-- [Circuit Connections](./Circuit-Connections)
-- [Software Setup](./Software-Setup)
-- [Multi-Sensor Setup](./Multi-Sensor-Guide)
-- [Web Interface & Controls](./Web-Interface)
-- [Physical Controls](./Physical-Controls)
-- [3D Printed Case](./3D-Printed-Case)
-- [Use Cases](./Use-Cases)
-- [Technical Details](./Technical-Details)
-- [Troubleshooting](./Troubleshooting)
-- [License & Credits](./License-and-Credits)
+## Wiki navigation
 
----
+| Page | When to read |
+|---|---|
+| **[Getting Started](Getting-Started)** | First time — buy parts, flash, first boot, web UI |
+| **[Hardware Setup](Hardware-Setup)** | Wiring details, board options, power supply |
+| **[LD2450 Mounting Guide](LD2450-Mounting-Guide)** | **Critical for v6.x** — where to physically mount the sensor |
+| **[Web UI Tour](Web-UI-Tour)** | Every screen and every control explained |
+| **[LED Modes](LED-Modes)** | All 11 light modes with use cases |
+| **[Motion Smoothing](Motion-Smoothing)** | How to tune Kalman or PI smoother for your room |
+| **[OTA and Updates](OTA-and-Updates)** | How to update firmware over Wi-Fi |
+| **[Troubleshooting](Troubleshooting)** | Common issues and the fix ladder |
+| **[FAQ](FAQ)** | "Why is X gone?" / "Can it do Y?" |
+| **[Migration from v6.0](Migration-from-v6.0)** | If you were running the dual-device build |
+| **[Architecture Overview](Architecture-Overview)** | For tinkerers — how the firmware is structured |
+| **[Version History](Version-History)** | v3 → v4 → v5 → v6.0 → v6.x evolution |
+| **[License and Credits](License-and-Credits)** | Open source license, third-party credits |
 
-> 💡 **Tip:** Use this wiki as your complete guide to building, configuring, and enhancing the AmbiSense system.
+## Source code and developer docs
+
+The wiki is for **users**. If you're building from source, modifying firmware, or proposing architectural changes, the developer-facing docs in the repo go deeper:
+
+- [`docs/V6-ARCHITECTURE.md`](https://github.com/Techposts/AmbiSense/blob/v6-idf-rewrite/docs/V6-ARCHITECTURE.md) — locked architectural decisions
+- [`docs/V6-ROADMAP.md`](https://github.com/Techposts/AmbiSense/blob/v6-idf-rewrite/docs/V6-ROADMAP.md) — what's planned next
+- [`docs/HARDWARE.md`](https://github.com/Techposts/AmbiSense/blob/v6-idf-rewrite/docs/HARDWARE.md) — exhaustive wiring + troubleshooting reference
+
+## Quick links
+
+- [Latest release](https://github.com/Techposts/AmbiSense/releases/tag/v6.1.0-alpha.1)
+- [All releases](https://github.com/Techposts/AmbiSense/releases)
+- [Issue tracker](https://github.com/Techposts/AmbiSense/issues)
+- [Repository](https://github.com/Techposts/AmbiSense)
+- [v6-idf-rewrite branch](https://github.com/Techposts/AmbiSense/tree/v6-idf-rewrite) — active development
