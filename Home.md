@@ -6,9 +6,11 @@ This wiki documents the **v6.x line** (single-sensor architecture). For the olde
 
 > ## ⚡ Latest release
 >
-> **[v6.1.0-alpha.1 — single-sensor architecture (pre-release)](https://github.com/Techposts/AmbiSense/releases/tag/v6.1.0-alpha.1)** is the firmware that will power the upcoming v6.x kit PCB. Pre-built ESP32-C3 binaries attached to the release.
+> **[v6.2.0-alpha.2 — SmartGhar HA integration contract (pre-release)](https://github.com/Techposts/AmbiSense/releases/tag/v6.2.0-alpha.2)** — AmbiSense now auto-discovers in Home Assistant via the [SmartGhar custom integration](https://github.com/Techposts/smartghar-homeassistant), alongside any other Techposts devices on the same network. Multiple AmbiSense units coexist as separate HA devices automatically. See [Home Assistant Integration](Home-Assistant-Integration).
 >
-> v6.0.0 (current `main`) remains the stable dual-device release until v6.1 stable ships and merges.
+> Earlier in the v6.x series: presence detection + LD2410(C) drivers (`v6.2.0-alpha.1`), Wi-Fi onboarding UX overhaul (`v6.1.0-alpha.2`/`alpha.3`), single-sensor architecture pivot (`v6.1.0-alpha.1`).
+>
+> v6.0.0 (current `main`) remains the stable dual-device release until v6.2 stable ships and merges.
 
 ## What's new in v6.x
 

@@ -12,6 +12,7 @@
 - [LED Modes](LED-Modes)
 - [Motion Smoothing](Motion-Smoothing)
 - [OTA and Updates](OTA-and-Updates)
+- [Home Assistant Integration](Home-Assistant-Integration)
 
 **Help**
 - [Troubleshooting](Troubleshooting)
